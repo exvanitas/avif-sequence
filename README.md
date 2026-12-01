@@ -11,9 +11,13 @@ It was made for [Desktop Buddies](https://github.com/exvanitas/desktop-buddies),
 buddy's poses into animated AVIF. The app doesn't bundle it: it downloads it when someone asks, and checks
 each file against a SHA-256 it has pinned.
 
-```sh
-npm install @exvanitas/avif-sequence
+It isn't on npm yet. Until it is, load it from a tagged release through jsDelivr:
+
+```js
+import { init, encodeSequence } from 'https://cdn.jsdelivr.net/gh/exvanitas/avif-sequence@v0.1.0/avif-sequence.js';
 ```
+
+or clone the repository at a tag. `SHA256SUMS` lists every shipped file, so you can pin what you load.
 
 ## What it writes
 
