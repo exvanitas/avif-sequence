@@ -9,7 +9,7 @@ export function versions(): Promise<string>;
 export interface EncodeOptions {
   /** 0 to 100, libavif's scale (the number Pillow takes). Default 75. */
   quality?: number;
-  /** 0 (slowest, smallest) to 10. Default 6. */
+  /** 0 (slowest, smallest) to 10. Default 4. */
   speed?: number;
   /** How long each picture shows, written into the file. Default 100. */
   durationMs?: number;

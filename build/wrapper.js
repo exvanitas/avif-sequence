@@ -73,7 +73,7 @@ function bytesOf(p, i, size) {
  *
  * pictures: straight (not premultiplied) RGBA, width x height x 4 bytes each, at least two.
  * options.quality: 0 to 100, libavif's scale (the number Pillow takes). Default 75.
- * options.speed: 0 (slowest, smallest) to 10. Default 6.
+ * options.speed: 0 (slowest, smallest) to 10. Default 4.
  * options.durationMs: how long each picture shows, written into the file. Default 100.
  * options.onPicture(done, total): called after each picture is encoded.
  * options.signal: an AbortSignal, checked between pictures. (To stop at once, terminate the Worker.)
@@ -83,7 +83,7 @@ export async function encodeSequence(pictures, width, height, options = {}) {
   whole('width', width, 1, 16384);
   whole('height', height, 1, 16384);
   const quality = whole('quality', options.quality ?? 75, 0, 100);
-  const speed = whole('speed', options.speed ?? 6, 0, 10);
+  const speed = whole('speed', options.speed ?? 4, 0, 10);
   const durationMs = whole('durationMs', options.durationMs ?? 100, 1, 65535);
   const size = width * height * 4;
   const list = Array.from(pictures ?? [], (p, i) => bytesOf(p, i, size));

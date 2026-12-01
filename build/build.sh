@@ -111,13 +111,16 @@ em++ "${OBJ}/sequence.o" "${OBJ}/libavif/libavif_internal.a" "${PREFIX}/lib/liba
 
 # Licences of everything linked in, copied from the pinned sources.
 EM_ROOT="$(dirname "$(command -v emcc)")"
-cp "${SRC}/libavif/LICENSE" "${PKG}/licenses/libavif-LICENSE.txt"
-cp "${SRC}/aom/LICENSE" "${PKG}/licenses/aom-LICENSE.txt"
-cp "${SRC}/aom/PATENTS" "${PKG}/licenses/aom-PATENTS.txt"
-cp "${SRC}/libyuv/LICENSE" "${PKG}/licenses/libyuv-LICENSE.txt"
-cp "${SRC}/libyuv/PATENTS" "${PKG}/licenses/libyuv-PATENTS.txt"
-cp "${EM_ROOT}/LICENSE" "${PKG}/licenses/emscripten-LICENSE.txt"
-cp "${EM_ROOT}/system/lib/libc/musl/COPYRIGHT" "${PKG}/licenses/musl-COPYRIGHT.txt"
+# compiler-rt (soft-float and 128-bit helpers) is linked; libc++ is not (no C++ symbols in the module).
+mkdir -p "${PKG}/third_party"
+cp "${SRC}/libavif/LICENSE" "${PKG}/third_party/libavif-LICENSE.txt"
+cp "${SRC}/aom/LICENSE" "${PKG}/third_party/aom-LICENSE.txt"
+cp "${SRC}/aom/PATENTS" "${PKG}/third_party/aom-PATENTS.txt"
+cp "${SRC}/libyuv/LICENSE" "${PKG}/third_party/libyuv-LICENSE.txt"
+cp "${SRC}/libyuv/PATENTS" "${PKG}/third_party/libyuv-PATENTS.txt"
+cp "${EM_ROOT}/LICENSE" "${PKG}/third_party/emscripten-LICENSE.txt"
+cp "${EM_ROOT}/system/lib/libc/musl/COPYRIGHT" "${PKG}/third_party/musl-COPYRIGHT.txt"
+cp "${EM_ROOT}/system/lib/compiler-rt/LICENSE.TXT" "${PKG}/third_party/compiler-rt-LICENSE.txt"
 
 python3 "${HERE}/bundle.py" "${OBJ}/glue.mjs" "${OBJ}/glue.wasm" "${PKG}" \
   "emsdk ${EMCC_VERSION}, libavif ${LIBAVIF_TAG} (${LIBAVIF_COMMIT:0:12}), aom ${AOM_TAG} (${AOM_COMMIT:0:12}), libyuv ${LIBYUV_COMMIT:0:12}"

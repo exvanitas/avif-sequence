@@ -38,7 +38,7 @@ describe('the shipped files', () => {
   it('SHA256SUMS lists every shipped file with its hash', () => {
     const listed = readFileSync(join(ROOT, 'SHA256SUMS'), 'utf8').trim().split('\n').map((l) => l.split('  '));
     const shipped = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).files
-      .flatMap((f) => (f === 'licenses' ? readdirSync(join(ROOT, f)).map((x) => `${f}/${x}`) : [f]))
+      .flatMap((f) => (f === 'third_party' ? readdirSync(join(ROOT, f)).map((x) => `${f}/${x}`) : [f]))
       .filter((f) => !['SHA256SUMS', 'README.md', 'CHANGELOG.md'].includes(f));
     assert.deepEqual(listed.map(([, f]) => f).sort(), shipped.sort());
     for (const [hash, f] of listed) assert.equal(sha(readFileSync(join(ROOT, f))), hash, f);
@@ -87,6 +87,14 @@ describe('encodeSequence', () => {
     const a = await encodeSequence(pics, W, H, { speed: 8 });
     const b = await encodeSequence([new Uint8ClampedArray(pics[0]), pics[1].slice().buffer, pics[2], pics[3]], W, H, { speed: 8 });
     assert.ok(Buffer.from(a).equals(Buffer.from(b)));
+  });
+
+  it('defaults to quality 75 and speed 4', async () => {
+    const a = await encodeSequence(pics, W, H);
+    const b = await encodeSequence(pics, W, H, { quality: 75, speed: 4, durationMs: 100 });
+    const c = await encodeSequence(pics, W, H, { quality: 75, speed: 6, durationMs: 100 });
+    assert.ok(Buffer.from(a).equals(Buffer.from(b)));
+    assert.ok(!Buffer.from(a).equals(Buffer.from(c)));
   });
 
   it('reports each picture', async () => {

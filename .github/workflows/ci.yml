@@ -37,4 +37,4 @@ jobs:
           "$RUNNER_TEMP/emsdk/emsdk" activate "$EMSDK_VERSION"
       - run: pip install cmake==3.31.6 ninja==1.11.1.4
       - run: EMSDK="$RUNNER_TEMP/emsdk" build/build.sh
-      - run: git diff --exit-code -- avif-sequence.wasm avif-sequence.js SHA256SUMS licenses
+      - run: git diff --exit-code -- avif-sequence.wasm avif-sequence.js SHA256SUMS third_party
