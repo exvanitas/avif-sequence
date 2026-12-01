@@ -1,0 +1,27 @@
+{
+  "name": "@exvanitas/avif-sequence",
+  "version": "0.1.0",
+  "description": "Animated AVIF (avis) encoding in WebAssembly: libavif and libaom, one picture at a time, in a Worker.",
+  "license": "MIT AND BSD-2-Clause AND BSD-3-Clause",
+  "type": "module",
+  "sideEffects": ["./worker.js"],
+  "exports": {
+    ".": { "types": "./avif-sequence.d.ts", "default": "./avif-sequence.js" },
+    "./worker.js": "./worker.js",
+    "./avif-sequence.wasm": "./avif-sequence.wasm",
+    "./package.json": "./package.json"
+  },
+  "files": ["avif-sequence.wasm", "avif-sequence.js", "avif-sequence.d.ts", "worker.js", "LICENSE", "NOTICE", "licenses", "SHA256SUMS", "README.md", "CHANGELOG.md"],
+  "keywords": ["avif", "animated", "avis", "libavif", "aom", "av1", "wasm", "webassembly", "encoder", "worker"],
+  "scripts": {
+    "build": "build/build.sh",
+    "test": "node --test tests/*.test.js",
+    "test:browser": "node tests/browser/run.mjs",
+    "test:pillow": "node tests/pillow.mjs"
+  },
+  "repository": { "type": "git", "url": "git+https://github.com/exvanitas/avif-sequence.git" },
+  "homepage": "https://github.com/exvanitas/avif-sequence#readme",
+  "bugs": { "url": "https://github.com/exvanitas/avif-sequence/issues" },
+  "engines": { "node": ">=22" },
+  "devDependencies": { "playwright-core": "1.63.0" }
+}

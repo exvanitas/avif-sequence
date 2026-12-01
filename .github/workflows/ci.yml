@@ -1,0 +1,40 @@
+name: ci
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: npm ci
+      - run: npm test
+      - run: pip install pillow==12.3.0
+      - run: PYTHON=python npm run test:pillow
+      - run: npx playwright-core install chromium
+      - run: npm run test:browser
+
+  # Rebuilds the wasm from the pinned sources and checks it is the committed one, byte for byte.
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: emsdk
+        run: |
+          source build/versions.env
+          git clone --quiet https://github.com/emscripten-core/emsdk.git "$RUNNER_TEMP/emsdk"
+          "$RUNNER_TEMP/emsdk/emsdk" install "$EMSDK_VERSION"
+          "$RUNNER_TEMP/emsdk/emsdk" activate "$EMSDK_VERSION"
+      - run: pip install cmake==3.31.6 ninja==1.11.1.4
+      - run: EMSDK="$RUNNER_TEMP/emsdk" build/build.sh
+      - run: git diff --exit-code -- avif-sequence.wasm avif-sequence.js SHA256SUMS licenses

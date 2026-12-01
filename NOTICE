@@ -1,0 +1,26 @@
+@exvanitas/avif-sequence
+https://github.com/exvanitas/avif-sequence
+
+Copyright (c) 2026 Severian. The wrapper (avif-sequence.js after the glue, from build/wrapper.js), worker.js,
+the build scripts and the tests are under the MIT licence in LICENSE.
+
+avif-sequence.wasm is built from these, each under its own licence, with the full texts in licenses/:
+
+libavif 1.4.2, https://github.com/AOMediaCodec/libavif
+  Copyright 2019 Joe Drago. All rights reserved. BSD-2-Clause, with the notices for the parts it carries.
+  licenses/libavif-LICENSE.txt
+
+libaom 3.14.1, https://aomedia.googlesource.com/aom
+  Copyright (c) 2016, Alliance for Open Media. All rights reserved. BSD-2-Clause, and the Alliance for Open
+  Media Patent License 1.0. licenses/aom-LICENSE.txt, licenses/aom-PATENTS.txt
+
+libyuv (commit 644251f252a8), https://chromium.googlesource.com/libyuv/libyuv
+  Copyright 2011 The LibYuv Project Authors. All rights reserved. BSD-3-Clause, and Google's patent grant.
+  licenses/libyuv-LICENSE.txt, licenses/libyuv-PATENTS.txt
+
+Emscripten 6.0.12 runtime and system libraries, https://emscripten.org
+  MIT or University of Illinois/NCSA; its libc is musl (MIT). licenses/emscripten-LICENSE.txt,
+  licenses/musl-COPYRIGHT.txt
+
+build/sequence.c and build/build.sh started from @phenomen/libavif-wasm, https://github.com/phenomen/libavif-wasm
+  Copyright (c) 2026 Alex. MIT. licenses/phenomen-libavif-wasm-MIT.txt
